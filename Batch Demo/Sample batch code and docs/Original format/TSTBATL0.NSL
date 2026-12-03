@@ -1,0 +1,23 @@
+DEFINE DATA LOCAL 
+
+1 #TBATL0 
+  2 #LEGAL-ENTITY (N5) 	INIT<00120> 
+  2 #LEGAL-ENTITY-HIST (N5) 
+  2 #ANZ-1 (N7) 
+  2 #ANZ-2 (N7) 
+  2 #ANZ-3 (N7) 
+  2 #ANZ-4 (N7) 
+  2 #ANZ-5 (N7) 
+  2 #ANZ-6 (N7) 
+  2 #ANZ-7 (N7) 
+  2 #ANZ-8 (N7) 
+  2 #ANZ-9 (N7) 
+  2 #I (P7) 
+  2 #J (P7) 
+  2 #K (P7) 
+  2 #L (P7) 
+  2 #ET-COUNTER (N7) 
+* 
+  2 #TXT-SUB-ERROR (A50) 
+*
+END-DEFINE 

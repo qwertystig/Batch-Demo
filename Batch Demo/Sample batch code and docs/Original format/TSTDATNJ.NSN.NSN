@@ -1,0 +1,43 @@
+* ___________________________________________________________________
+*                                                                   
+* Date validation          
+*                                                                   
+* __________________________________________________________________
+*                                                                   
+*
+DEFINE DATA PARAMETER USING TSTDATAJ
+*
+LOCAL
+1 #PARM-COB
+  2 #YN-WORKDAY-MO-SA (A1)
+  2 #YN-WORKDAY-MO-FR (A1)
+  2 #YN-WORKDAY-GOODFRIDAY (A1)
+  2 #DAT-YYYYMMTT (N8)
+  2 #YN-WORKDAY-COB (A1)
+  2 #COD-RET (N1)
+*
+END-DEFINE
+*
+RESET #PARM-COB #TDATAJ.#YN-WORKDAY #TDATAJ.#COD-RETURN
+*
+IF #YN-SAT-WORKDAY = 'J'
+  ASSIGN #YN-WORKDAY-MO-SA = 'J' 
+ELSE
+  ASSIGN #YN-WORKDAY-MO-FR = 'J' 
+END-IF
+IF #YN-GOODFRIDAY-WORKDAY = 'N'
+  ASSIGN #YN-WORKDAY-GOODFRIDAY:= 'J'
+END-IF
+*
+MOVE #TDATAJ.#DAT-INPUT TO #DAT-YYYYMMTT
+*
+CALL 'COBDATE' #PARM-COB
+*
+IF #COD-RET = 0
+  MOVE #YN-WORKDAY-COB TO #TDATAJ.#YN-WORKDAY
+  MOVE '0'             TO #TDATAJ.#COD-RETURN
+ELSE
+  MOVE #COD-RET TO #TDATAJ.#COD-RETURN
+END-IF
+*
+END

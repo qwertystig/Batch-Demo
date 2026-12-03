@@ -1,0 +1,143 @@
+* __________________________________________________________________
+* Add/Subtract days, month, year                                           			                                                                              
+* _________________________________________________________________
+*
+DEFINE DATA
+*
+PARAMETER USING TSTDATA2
+LOCAL
+1 #DAT-CALC (D)
+1 #CALC (N07)
+1 #REST (N07)
+1 #MON (N07)
+1 #ULTIMO (L)
+*
+END-DEFINE
+*
+********************************************************************
+*
+DECIDE ON FIRST VALUE OF #FK-CODE
+  VALUE 'T'
+    PERFORM TAGE
+  VALUE 'M'
+    PERFORM MONATE
+  VALUE 'J'
+    PERFORM JAHRE
+  NONE VALUE
+    MOVE '1' TO #COD-RETURN
+END-DECIDE
+*
+ESCAPE ROUTINE
+*
+********************************************************************
+*
+DEFINE SUBROUTINE TAGE
+*
+MOVE EDITED #DAT-A2-A TO #DAT-CALC(EM=YYYYMMDD)
+COMPUTE #DAT-CALC = #DAT-CALC + #COUNT
+MOVE EDITED #DAT-CALC(EM=YYYYMMDD) TO #DAT-A2-A
+MOVE '0' TO #COD-RETURN
+*
+END-SUBROUTINE
+*
+********************************************************************
+*
+DEFINE SUBROUTINE MONATE
+*
+PERFORM EINGABE-ULTIMO
+*
+COMPUTE #MON = #MONTH + #COUNT
+DIVIDE 12 INTO #MON GIVING #CALC REMAINDER #REST
+IF #REST LT 0
+  COMPUTE #REST = 12 + #REST
+  COMPUTE #CALC = #CALC - 1
+END-IF
+ASSIGN #MONTH = #REST
+COMPUTE #YEAR = #YEAR + #CALC
+*
+IF #MONTH EQ 0
+  ASSIGN #MOΝΤΗ = 12
+  SUBTRACT 1 FROM #YEAR
+END-IF
+*
+PERFORM AUSGABE-ULTIMO
+MOVE '0' TO #COD-RETURN
+*
+END-SUBROUTINE
+*
+********************************************************************
+* Jahresberechnung
+*
+DEFINE SUBROUTINE JAHRE
+*
+PERFORM EINGABE-ULTIMO
+COMPUTE #DAT-A2 = #DAT-A2 + #COUNT * 10000
+PERFORM AUSGABE-ULTIMO
+MOVE '0' TO #COD-RETURN
+*
+END-SUBROUTINE
+*
+********************************************************************
+*
+DEFINE SUBROUTINE EINGABE-ULTIMO
+*
+DECIDE ON FIRST VALUE OF #MONTH
+  VALUE 01 ,03 ,05 ,07 ,08 ,10 ,12
+    IF #DATE = 31
+      MOVE TRUE TO #ULTIMO
+    END-IF
+  VALUE 04, 06, 09, 11
+    IF #DATE = 30
+      MOVE TRUE TO #ULTIMO
+    END-IF
+  VALUE 02
+    DIVIDE 4 INTO #YEAR GIVING #CALC REMAINDER #REST
+    IF #REST = 0
+      IF #DATE = 29
+        MOVE TRUE TO #ULTIMO
+      END-IF
+    ELSE
+      IF #DATE = 28
+        MOVE TRUE TO #ULTIMO
+      END-IF
+    END-IF
+  NONE VALUE 
+    IGNORE
+END-DECIDE
+RESET #REST #CALC
+*
+END-SUBROUTINE
+*
+********************************************************************
+*
+DEFINE SUBROUTINE AUSGABE-ULTIMO
+*
+IF #MONTH = 02
+  DIVIDE 4 INTO #YEAR GIVING #CALC REMAINDER #REST
+  DECIDE FOR EVERY CONDITION
+    WHEN #REST EQ 0
+      ASSIGN #CALC = 29
+    WHEN #REST NE 0
+      ASSIGN #CALC = 28
+    WHEN #DATE GT #CALC
+      ASSIGN #DATE = #CALC
+    WHEN NONE
+      IGNORE
+  END-DECIDE
+END-IF
+IF #ULTIMO
+  DECIDE ON FIRST VALUE OF #MONTH
+    VALUE 01, 03, 05, 07, 08, 10 ,12
+      ASSIGN #DATE = 31
+    VALUE 04 ,06 ,09 ,11
+      ASSIGN #DATE = 30
+    VALUE 02
+      ASSIGN #DATE = #CALC
+    NONE VALUE
+      IGNORE
+  END-DECIDE
+END-IF
+END-SUBROUTINE
+*
+*
+END

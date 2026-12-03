@@ -1,0 +1,74 @@
+* ___________________________________________________________________
+*                                                                   !
+* calculate current/last end of month/quarter/year                        !
+*                                                                   !
+* ___________________________________________________________________!
+*
+DEFINE DATA
+*
+PARAMETER USING TSTDATA5
+*
+LOCAL
+1 #PARM-COB
+  2 #COD-ULT-PARM (A1)
+  2 #YN-WORKDAY-MO-SA (A1)
+  2 #YN-WORKDAY-MO-FR (A1)
+  2 #YN-WORKDAY-GOODFRIDAY (A1)
+  2 #DAT-YYYYΜΜΤΤ (N8)
+  2 #DAT-YYYYMMTT-RET1 (N8)
+  2 #DAT-YYYYMMTT-RET2 (N8)
+  2 #YN-WORKDAY-COB (A1)
+  2 #COD-RET (N1)
+  2 #GROUP-FIELD (A9)
+  2 REDEFINE #GROUP-FIELD
+    3 #FUNKTION (N2)
+    3 #COD-CALENDAR-WORKDAY (A1)
+    3 #COD-NEXT-WORK-DAY (A1)
+    3 #COD-PREVIOUS-WORKDAY (A1)
+  2 #COD-INPUT (N2)
+  2 #COD-OUTPUT (N2)
+*
+END-DEFINE
+********************************************************************
+*
+RESET INITIAL #PARM-COB
+RESET #DAT-END #COD-RETURN
+*
+ASSIGN #FUNKTION = 12         
+ASSIGN #COD-ULT-PARM  = #COD-ULTIMO
+ASSIGN #YN-WORKDAY-MO-SA = 'N'
+ASSIGN #YN-WORKDAY-MO-FR = 'N'
+ASSIGN #YN-WORKDAY-GOODFRIDAY = 'N'
+ASSIGN #COD-CALENDAR-WORKDAY = 'J' 
+ASSIGN #COD-NEXT-WORK-DAY = 'N'
+ASSIGN #COD-PREVIOUS-WORKDAY = 'N'
+ASSIGN #COD-INPUT = 6              
+ASSIGN #COD-OUTPUT = 6              
+ASSIGN #DAT-YYYYMMTT = #DAT-START   
+*
+IF #COD-ULTIMO NE 'M' AND
+   #COD-ULTIMO NE 'Q' AND
+   #COD-ULTIMO NE 'J' OR
+   #COD-ULTIMO =  ' '
+  ASSIGN #COD-ULTIMO = 'M'
+END-IF
+IF #DAT-YYYYMMTT = 0
+  ASSIGN #DAT-YYYYMMTT = *DATN
+END-IF
+*
+CALL 'COBDATE' #PARM-COB
+*
+IF #COD-RET = 0
+  IF #COD-LFD/VOR = 'V'
+    ASSIGN #DAT-END = #DAT-YYYYMMTT-RET1
+  ELSE
+    ASSIGN #DAT-END = #DAT-YYYYMMTT-RET2
+  END-IF
+  ASSIGN #COD-RETURN = '0'
+ELSE
+  ASSIGN #COD-RETURN = '1'
+END-IF
+*
+ESCAPE ROUTINE
+*
+END

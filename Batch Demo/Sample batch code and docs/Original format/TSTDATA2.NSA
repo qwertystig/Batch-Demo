@@ -1,0 +1,16 @@
+DEFINE DATA PARAMETER
+*
+* Parameter for TSTDATA2
+*
+1 #TDATA2
+    2 #DAT-A2 (N8)   
+    2 REDEFINE #DAT-A2
+      3 #DAT-A2-A (A8)
+    2 REDEFINE #DAT-A2
+      3 #YEAR (N4)
+      3 #MONTH (N2)
+      3 #DATE (N2)
+    2 #COUNT (N7) 	
+    2 #FK-CODE (A1) 
+    2 #COD-RETURN (A1)
+END-DEFINE

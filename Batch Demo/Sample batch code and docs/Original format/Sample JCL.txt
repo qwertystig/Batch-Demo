@@ -1,0 +1,17 @@
+//MTLUSR00 JOB (999,POK),'METAL',CLASS=A,MSGCLASS=H,NOTIFY=&SYSUID
+//* 
+//* BINDER USING THE METAL XPI SAMPLE PROGRAM 
+//* //LKED     EXEC  PGM=IEWL,REGION=256K, 
+//    PARM='LIST,LET,XREF,MAP,AC(0),RENT,REUS,AMODE(31)' 
+//*        ----------------------------                 
+//SYSOUT   DD SYSOUT=*                                  
+//SYSPRINT DD SYSOUT=*                                  
+//CMPRT01  DD SYSOUT=*                                                                
+//SYSABOUT DD SYSOUT=*                                  
+//DEFAULT  DD SYSOUT=*                                  
+//CMWKF01    DD DSN=TST.FILE1.INPUT,   
+//            DISP=SHR      
+//CMWKF02    DD DSN=TST.FILE2.OUTPUT(+1),   
+//            DISP=(NEW,CATLG,DELETE)      
+//CMSYNIN  DD  *            
+TSTBCHP0   

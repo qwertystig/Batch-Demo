@@ -1,0 +1,16 @@
+DEFINE DATA LOCAL 
+*
+1 #ISN (N8) 
+1 #RC (N1) 
+1 REDEFINE #RC 
+  2 #RCA (A1)
+1 #OUT (A1) 
+1 #DATUM (D) 
+1 #I (P7) 
+1 #J (P7) 
+1 #K (P7) 
+1 #L (P7) 
+1 #M (P7) 
+1 #N (P7) 
+*
+END-DEFINE 

@@ -1,0 +1,11 @@
+DEFINE DATA PARAMETER
+*
+* Parameter for TSTDATN5 
+*
+1 #TDATA5
+  2 #DAT-START (N8)
+  2 #DAT-END (N8) 
+  2 #COD-LFD/VOR (A1) 
+  2 #COD-ULTIMO (A1) /* -> M, Q, J
+  2 #COD-RETURN (A1) /* <- 0 = OK
+END-DEFINE
